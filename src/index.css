@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cream: #f5f0e0;
+    --mauve: #c4b0c8;
+    --mauve-dark: #9a8aa0;
+    --wine: #8b1a3a;
+    --peach: #f2dfc8;
+    --ink: #1a1018;
+    --hotpink: #ff0090;
+    --white: #fafaf8;
+    --panel-border: 3px solid #1a1018;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor-dot {
+  position: fixed;
+  width: 14px; height: 14px;
+  background: var(--hotpink);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width .2s, height .2s, background .2s;
+}
+.cursor-ring {
+  position: fixed;
+  width: 38px; height: 38px;
+  border: 2px solid var(--wine);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: border-color .25s;
+}
+.cursor-dot.hovering { width: 26px; height: 26px; background: var(--wine); }
+.cursor-ring.hovering { width: 54px; height: 54px; border-color: var(--hotpink); }
+
+/* ── ANIMATIONS ── */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+@keyframes typewriter { from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0 0 0)} }
+@keyframes inkLine { from{width:0} to{width:100%} }
+@keyframes scrollBar { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+
+.animate-blink { animation: blink 1s step-end infinite; }
+.animate-typewriter {
+  clip-path: inset(0 100% 0 0);
+  animation: typewriter 1.2s cubic-bezier(.77,0,.18,1) .3s forwards;
+}
+.animate-fadeup-1 { opacity:0; animation: fadeUp .6s ease .8s forwards; }
+.animate-fadeup-2 { opacity:0; animation: fadeUp .6s ease 1.4s forwards; }
+.animate-fadeup-3 { opacity:0; animation: fadeUp .5s ease 2s forwards; }
+.animate-inkline {
+  width: 0; height: 2px;
+  background: var(--hotpink);
+  animation: inkLine .8s ease 1.4s forwards;
+}
+.scroll-line-anim { animation: scrollBar 2s ease-in-out infinite; }
+
+/* ── PANEL BORDER UTILITY ── */
+.panel-border { border: var(--panel-border); }
+.panel-shadow { box-shadow: 6px 6px 0 var(--ink); }
+
+/* ── RECORDER SCANLINES ── */
+.scanlines::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent, transparent 3px,
+    rgba(26,16,24,.03) 3px, rgba(26,16,24,.03) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── SKILL BAR ── */
+.skill-bar-fill {
+  height: 100%;
+  background: var(--hotpink);
+  width: 0;
+  transition: width 1.4s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── PHOTO FRAME CORNERS ── */
+.photo-corner {
+  position: absolute;
+  width: 18px; height: 18px;
+  border-color: var(--hotpink);
+  border-style: solid;
+  border-width: 0;
+  z-index: 5;
+}
+.photo-corner.tl { top: 8px; left: 8px; border-top-width: 2px; border-left-width: 2px; }
+.photo-corner.tr { top: 8px; right: 8px; border-top-width: 2px; border-right-width: 2px; }
+.photo-corner.bl { bottom: 36px; left: 8px; border-bottom-width: 2px; border-left-width: 2px; }
+.photo-corner.br { bottom: 36px; right: 8px; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* ── NAV HOVER UNDERLINE ── */
+.nav-link {
+  position: relative;
+  display: block;
+  padding: 0 20px;
+  height: 56px;
+  line-height: 56px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-decoration: none;
+  color: var(--ink);
+  border-left: 1px solid #e0dcd8;
+  transition: background .2s, color .2s;
+  font-family: 'Space Mono', monospace;
+}
+.nav-link:hover { background: var(--hotpink); color: var(--white); }
+
+/* ── THORN SVG STROKE ANIMATION ── */
+.thorn-path {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  transition: stroke-dashoffset 1s cubic-bezier(.4,0,.2,1);
+}
+.thorn-path.draw { stroke-dashoffset: 0; }
+.thorn-path-short {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  transition: stroke-dashoffset .8s cubic-bezier(.4,0,.2,1) .3s;
+}
+.thorn-path-short.draw { stroke-dashoffset: 0; }
+
+/* ── CERT / EDU CARD HOVER ── */
+.cert-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--hotpink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s ease;
+}
+.cert-card:hover .cert-bar { transform: scaleX(1); }
+
+/* ── SKILL CARD LEFT BORDER ── */
+.skill-left-bar {
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 0;
+  background: var(--hotpink);
+  transition: height .4s ease;
+}
+.skill-card-wrap:hover .skill-left-bar { height: 100%; }
+
+/* ── CONTACT LINK WIPE ── */
+.c-link-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--hotpink);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .35s ease;
+  z-index: 0;
+}
+.c-link-wrap:hover .c-link-bg { transform: scaleY(1); }
+.c-link-wrap:hover .c-link-text { color: var(--ink); }
+.c-link-text { position: relative; z-index: 1; transition: color .35s; }
+
+/* ── BTN SHADOW OFFSET ── */
+.btn-shadow {
+  position: relative;
+  transition: transform .2s ease;
+}
+.btn-shadow::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; right: -3px;
+  width: 100%; height: 100%;
+  border: 2px solid var(--hotpink);
+  transition: transform .25s ease;
+  pointer-events: none;
+}
+.btn-shadow:hover { transform: translate(-2px, -2px); }
+.btn-shadow:hover::after { transform: translate(4px, 4px); }
